@@ -1,0 +1,167 @@
+# McpvpTiers
+# Tier verisi mcpvp.com profil sayfasindan okunur. {name} = oyuncu adi.
+api:
+  url: "https://www.mcpvp.com/profile/{name}"
+  timeout-seconds: 10
+  request-delay-ms: 300   # iki istek arasi bekleme (siteyi yormamak icin)
+
+cache:
+  minutes: 60             # tier bulunduysa kac dakika saklansin
+  unranked-minutes: 30    # tier yoksa / profil yoksa
+  error-minutes: 3        # hata olursa tekrar deneme suresi
+
+# Oyuncu secim yapmadiysa: highest veya bir kit adi (ornek: sword)
+default-kit: highest
+# Secilen kitte tier yoksa en yuksek tier gosterilsin mi
+fallback-to-highest: true
+# Loglara ayrintili cikti (parser'i denerken ac)
+debug: false
+
+output:
+  # true: placeholder cikisinda & renk kodlari (bazi eklentiler bunu ister)
+  # false: normal § renk kodlari
+  use-ampersand: false
+
+format:
+  # {color} {icon} {tier} {kit}
+  tag: "{color}{icon} {tier}"
+
+# Oyuncu adinin onunde (kafa ustu, F5, tab listesi) tek bir tier gosterir.
+# Baska bir eklenti (TAB vb.) isim etiketini yonetiyorsa enabled: false yap.
+nametag:
+  enabled: true
+  icon-mode: sprite       # sprite = esya dokusu (Minecraft 1.21.9+), text = yazi simgesi
+  atlas: "minecraft:items"
+  format: "{icon} {color}&l{tier} "
+
+placeholders:
+  unranked: ""            # tier yokken placeholder'in dondurecegi yazi
+
+# Renkler: once tam tier (ornek HT1), yoksa rakam (1-6). #RRGGBB veya &6 yazilabilir
+colors:
+  "1": "#FFB400"
+  "2": "#55D6FF"
+  "3": "#F5A65B"
+  "4": "#B8B8C8"
+  "5": "#9C7BD1"
+  "6": "#8A8A8A"
+
+# Her kit: name, icon (yazi simgesi), sprite (nametag esya dokusu), material (menu ikonu), site-keys (sitedeki resim adlari)
+kits:
+  sword:
+    name: "Sword"
+    icon: "⚔"
+    sprite: "item/diamond_sword"
+    material: DIAMOND_SWORD
+    site-keys: [sword]
+  shield:
+    name: "Shield"
+    icon: "⛨"
+    sprite: "item/iron_chestplate"
+    material: SHIELD
+    site-keys: [shield]
+  pot:
+    name: "Pot"
+    icon: "⚗"
+    sprite: "item/splash_potion"
+    material: SPLASH_POTION
+    site-keys: [pot]
+  netherite_pot:
+    name: "Netherite Pot"
+    icon: "♨"
+    sprite: "item/netherite_sword"
+    material: NETHERITE_SWORD
+    site-keys: [netherite_pot, nethpot, nethop]
+  crystal:
+    name: "Crystal"
+    icon: "✦"
+    sprite: "item/end_crystal"
+    material: END_CRYSTAL
+    site-keys: [crystal_new]
+  mace:
+    name: "Mace"
+    icon: "⚒"
+    sprite: "item/mace"
+    material: MACE
+    site-keys: [mace]
+  spear:
+    name: "Spear"
+    icon: "➶"
+    sprite: "item/diamond_spear"
+    material: TRIDENT
+    site-keys: [spear]
+  smp:
+    name: "SMP"
+    icon: "⛏"
+    sprite: "item/ender_pearl"
+    material: ENDER_PEARL
+    site-keys: [smp]
+  diamond_smp:
+    name: "Diamond SMP"
+    icon: "♦"
+    sprite: "item/diamond_chestplate"
+    material: DIAMOND_CHESTPLATE
+    site-keys: [diamond_smp]
+  uhc:
+    name: "UHC"
+    icon: "❤"
+    sprite: "item/golden_carrot"
+    material: GOLDEN_APPLE
+    site-keys: [uhc]
+  bow:
+    name: "Bow"
+    icon: "➳"
+    sprite: "item/bow"
+    material: BOW
+    site-keys: [bow]
+  cart:
+    name: "Cart"
+    icon: "✹"
+    sprite: "item/tnt_minecart"
+    material: TNT_MINECART
+    site-keys: [cart]
+  creeper:
+    name: "Creeper"
+    icon: "☠"
+    sprite: "item/creeper_spawn_egg"
+    material: CREEPER_SPAWN_EGG
+    site-keys: [creeper]
+  early_game:
+    name: "Early Game"
+    icon: "☀"
+    sprite: "item/golden_apple"
+    material: IRON_CHESTPLATE
+    site-keys: [early, early_game]
+  late_game:
+    name: "Late Game"
+    icon: "☾"
+    sprite: "item/netherite_chestplate"
+    material: NETHERITE_CHESTPLATE
+    site-keys: [nether, late_game]
+  end_game:
+    name: "End Game"
+    icon: "✧"
+    sprite: "item/elytra"
+    material: ELYTRA
+    site-keys: [crystal, end_game]
+
+messages:
+  prefix: "&8[&bTier&8] &r"
+  players-only: "{prefix}&cBu komut sadece oyuncular icindir."
+  no-permission: "{prefix}&cYetkin yok."
+  usage: "{prefix}&7Kullanim: &f/mcpvptier &7| &f/mcpvptier set <kit|highest> &7| &f/mcpvptier check <oyuncu> &7| &f/mcpvptier reload"
+  selected: "{prefix}&aGosterilecek kit: &f{kit}"
+  selected-highest: "{prefix}&aEn yuksek tier'in gosterilecek."
+  unknown-kit: "{prefix}&cBilinmeyen kit: &f{kit}"
+  reloaded: "{prefix}&aYeniden yuklendi."
+  check-start: "{prefix}&7{player} icin sorgulaniyor..."
+  check-empty: "{prefix}&c{player} icin tier bulunamadi (profil yok, site degismis ya da erisilemedi)."
+  check-result: "{prefix}&a{player}: &f{tiers}"
+  gui-title: "&8Tier Ayarlari"
+  gui-loading: "&7Tier yukleniyor..."
+  gui-unranked: "&7Bu kitte tierin yok"
+  gui-tier: "&7Tier: {tier}"
+  gui-click: "&eSecmek icin tikla"
+  gui-selected: "&a✔ Secili"
+  gui-highest-name: "&6En Yuksek Tier"
+  gui-highest-lore: "&7Tum kitlerin arasindan en yuksek tierin gosterilir."

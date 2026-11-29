@@ -1,0 +1,18 @@
+name: McpvpTiers
+version: 1.0.0
+main: dev.mcpvptiers.McpvpTiersPlugin
+api-version: '1.21'
+description: Shows McPvP.com tiers through PlaceholderAPI placeholders
+softdepend: [PlaceholderAPI]
+commands:
+  mcpvptier:
+    description: Choose which kit tier is shown
+    aliases: [tiersettings, mcpvp]
+    usage: /<command> [set <kit|highest>] [check <player>] [reload]
+permissions:
+  mcpvptiers.use:
+    description: Use the tier settings menu
+    default: true
+  mcpvptiers.admin:
+    description: Reload and debug the plugin
+    default: op
